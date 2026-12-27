@@ -14,6 +14,8 @@
 | `splunk-ta/TA-codex/` | TA pour les heavy forwarders et les indexeurs (collecteur vers l'index `codex`) / add-on for HFs and indexers |
 | `tools/genlibs.py` | Génère `libraries.manifest` (inventaire des bibliothèques) / generates the library inventory |
 | `tests/` | Tests automatiques du moteur sur données synthétiques (publication GitLab avec un faux GitLab, arborescence, site Pages) / automated engine tests on synthetic data |
+| `paquets/` | Archives Splunk prêtes à installer (`codex-3.4.2.tgz`, `TA-codex-3.4.2.tgz`) et script autonome (`codex-cli-3.4.2.zip`), avec leurs empreintes `SHA256SUMS` / ready-to-install Splunk packages and standalone script, with checksums |
+| `docs/` | Prompt maître générique (spécification complète) et notes de version / generic master prompt and release notes |
 | `build.sh` | Lance les tests puis construit `dist/codex-<version>.tgz`, `dist/TA-codex-<version>.tgz` et `dist/codex-cli-<version>.zip` / builds the deliverables |
 
 Le moteur n'existe qu'une fois (`src/codex`) ; `build.sh` le copie dans l'app (`bin/codex/`) et dans le paquet du script.

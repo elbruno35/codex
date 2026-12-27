@@ -9,3 +9,7 @@ __pycache__/
 *.docx
 *.csv
 local/
+
+# Paquets publiés (archives Splunk de chaque version)
+!paquets/*.tgz
+!paquets/*.zip
