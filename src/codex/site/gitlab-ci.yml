@@ -1,0 +1,46 @@
+# Site de documentation des TA (GitLab Pages) — fourni par l'app Splunk codex (kit du site).
+#
+# Le site est construit à partir des dossiers du dépôt : un dossier par technologie (README.md +
+# technology.json) et _codex/ (données transverses), tous écrits par l'export de l'app. Le job « pages »
+# ne tourne que sur la branche par défaut ; sur les autres branches et dans les merge requests, seul le
+# contrôle de cohérence tourne (rien n'est publié).
+#
+# Compatibilité : GitLab 17.0 et suivants (job nommé « pages » + artifacts public/). À partir de 17.10 on
+# peut aussi écrire « pages: true » dans un job de nom libre (voir .codex-site/README.md).
+# Image : Python 3 standard ; remplacer CODEX_CI_IMAGE par une image du registre interne si les runners
+# n'accèdent pas à Docker Hub. Aucune dépendance à installer.
+# CODEX_DIR : dossier du dépôt qui contient l'export (« . » = racine du projet).
+
+variables:
+  CODEX_CI_IMAGE: "python:3.12-alpine"
+  CODEX_DIR: "__CODEX_DIR__"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - test
+  - deploy
+
+codex-check:
+  stage: test
+  image: $CODEX_CI_IMAGE
+  script:
+    - python3 "$CODEX_DIR/.codex-site/tools/build_site.py" --check
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+pages:
+  stage: deploy
+  image: $CODEX_CI_IMAGE
+  script:
+    - python3 "$CODEX_DIR/.codex-site/tools/build_site.py" --out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

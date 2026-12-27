@@ -1,0 +1,46 @@
+<dashboard version="1.1" script="codex_nav.js,codex_i18n_view.js" stylesheet="codex.css" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- Titre et description bilingues (repli sans JavaScript, et libellé du menu de l'app) ; le script
+       codex_i18n_view.js les remplace à l'affichage par la seule langue de l'utilisateur et fixe les
+       jetons codex_lang (fr/en) et t_* (libellés, valeurs de sévérité, en-têtes de colonnes). -->
+  <label>Contrôles · Checks</label>
+  <description>Toutes les alertes détectées sur les TA installés · All alerts detected on the installed add-ons.</description>
+  <row>
+    <panel>
+      <single>
+        <title>$t_alerts_blocking$</title>
+        <search><query>| codex mode=alerts lang=$codex_lang$ | where severite="$t_sev_block$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xdc4e41"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_alerts_warning$</title>
+        <search><query>| codex mode=alerts lang=$codex_lang$ | where severite="$t_sev_warn$" | stats count</query></search>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_alerts_info$</title>
+        <search><query>| codex mode=alerts lang=$codex_lang$ | where severite="$t_sev_info$" | stats count</query></search>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_alerts_all$</title>
+      <table>
+        <!-- Tri par sévérité (valeurs traduites par la commande), puis en-têtes renommés selon la langue. -->
+        <search><query>| codex mode=alerts lang=$codex_lang$ | eval tri=case(severite="$t_sev_block$",0,severite="$t_sev_warn$",1,true(),2) | sort tri controle | fields - tri | rename $t_rename_alerts$</query></search>
+        <option name="count">50</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <!-- Couleurs par valeur, dans les deux langues (sans attribut field : la colonne est renommée). -->
+        <format type="color">
+          <colorPalette type="map">{"bloquant":#DC2626,"attention":#D97706,"info":#0284C7,"blocking":#DC2626,"warning":#D97706}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+</dashboard>

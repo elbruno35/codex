@@ -1,0 +1,241 @@
+#codex-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+#codex-title { font-size: 18px; font-weight: 600; color: #0F172A; }
+#codex-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#codex-status { color: #475569; font-size: 12px; }
+#codex-status.codex-error { color: #B91C1C; font-weight: 600; }
+#codex-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.codex-tab { border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; border-radius: 14px; padding: 3px 12px; font-size: 12px; cursor: pointer; }
+.codex-tab.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+#codex-figure { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px; background: #FFFFFF; }
+#codex-figure svg { max-width: 100%; height: auto; }
+.codex-hint { color: #64748B; font-size: 12px; align-self: center; margin-left: 6px; }
+/* Configuration */
+.cfg-section { border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; background: #FFFFFF; }
+.cfg-section h3 { margin: 0 0 6px; font-size: 16px; color: #1D4ED8; }
+.cfg-help { color: #475569; font-size: 12px; margin: 4px 0 8px; }
+.cfg-input { width: 100%; max-width: 640px; }
+.cfg-textarea { width: 100%; max-width: 900px; font-family: Consolas, Menlo, monospace; }
+.cfg-status { margin-top: 6px; font-size: 12px; }
+.cfg-ok { color: #15803D; font-weight: 600; } .cfg-bad { color: #B91C1C; font-weight: 600; } .cfg-warn { color: #B45309; }
+.cfg-muted { color: #94A3B8; font-size: 11px; }
+.cfg-count { color: #64748B; font-size: 12px; margin-left: 8px; }
+.cfg-table-wrap { max-height: 520px; overflow: auto; margin-top: 8px; }
+.cfg-table td, .cfg-table th { font-size: 12px; vertical-align: top; }
+.cfg-actions { position: sticky; bottom: 0; background: #FFFFFF; padding: 10px 0; border-top: 1px solid #E2E8F0; }
+.cfg-tech { min-width: 220px; }  /* champ « Renommer la technologie » du tableau des TA */
+/* Bandeau des précédences Splunk en tête du tableau de bord principal */
+.codex-precedence { margin-bottom: 6px; }  /* conteneur de l'encadré « Règles appliquées » (précédences) */
+.codex-precedence code { font-size: 11px; }
+/* Explorer un sourcetype */
+.st-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.st-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #334155; margin: 0; }
+.st-input { width: 320px; max-width: 100%; margin: 0 !important; }
+.st-input-small { width: 200px; }
+.st-head { margin: 4px 0 6px; }
+.st-name { font-size: 18px; font-weight: 600; color: #0F172A; margin-right: 6px; }
+.st-chip { display: inline-block; font-size: 12px; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1px 10px; margin: 2px 4px 2px 0; color: #334155; }
+.st-chip-warn { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+.st-chip-info { background: #DBEAFE; border-color: #60A5FA; color: #1E3A8A; }
+.st-table td, .st-table th { font-size: 12px; vertical-align: top; }
+.st-table code { white-space: pre-wrap; word-break: break-all; font-size: 11px; }
+.st-retained td { background: #ECFDF5 !important; }
+.st-ok { color: #15803D; font-weight: 600; white-space: nowrap; }
+.st-loser { color: #B45309; font-size: 11px; margin-top: 3px; }
+.st-cfg { max-width: 520px; word-break: break-all; font-family: Consolas, Menlo, monospace; font-size: 11px; }
+.st-tlist { margin: 4px 0 0 18px; padding: 0; }
+.st-rules { margin: 6px 0 10px; font-size: 12px; color: #334155; }
+.st-rules summary { cursor: pointer; color: #1D4ED8; }
+.st-summary { font-size: 13px; color: #15803D; font-weight: 600; }
+.st-hit { background: #ECFDF5; }
+.st-pre { white-space: pre-wrap; word-break: break-all; font-size: 11px; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px; }
+.st-raw { min-height: 110px; }
+.st-num { white-space: nowrap; }
+.st-pane details summary { font-size: 13px; cursor: pointer; color: #1D4ED8; margin: 4px 0; }
+.st-lost td { color: #94A3B8; text-decoration: line-through; }
+.st-lost td:nth-child(5) { text-decoration: none; color: #B45309; }
+/* Encadré « Règles appliquées » : une règle par ligne */
+.codex-rules { font-size: 12px; line-height: 1.55; color: #334155; background: #F1F5F9; border-left: 4px solid #1D4ED8; padding: 8px 14px; margin: 4px 0 12px; border-radius: 4px; }
+.codex-rules-title { font-weight: 600; color: #1D4ED8; margin-bottom: 4px; font-size: 13px; }
+.codex-rules ul { margin: 0 0 0 18px; padding: 0; }
+.codex-rules li { margin: 2px 0; }
+.codex-rules code { font-size: 11px; }
+.st-origins { margin-top: 2px; font-size: 12px; }
+/* Export vers GitLab (tableau de bord et configuration) */
+#codex-gitlab-panel { margin: 6px 0 12px; }
+.gl-form h4 { margin: 12px 0 4px; color: #334155; font-size: 14px; }
+.gl-row { display: grid; grid-template-columns: 230px 1fr; gap: 8px; align-items: start; margin: 4px 0; }
+.gl-lbl { font-size: 12px; color: #334155; padding-top: 5px; }
+
+/* ------------------------------------------------------------------------------------------------
+   Menu latéral gauche (codex_nav.js) : remplace la barre d'application horizontale (hideAppBar).
+   ------------------------------------------------------------------------------------------------ */
+:root { --codex-side-w: 232px; --codex-side-wc: 56px; --codex-side-top: 0px;
+  --codex-side-bg: #111827; --codex-side-fg: #CBD5E1; --codex-side-muted: #64748B; --codex-side-active: #1D4ED8; }
+.codex-side { position: fixed; z-index: 900; left: 0; top: var(--codex-side-top); bottom: 0; width: var(--codex-side-w);
+  background: var(--codex-side-bg); color: var(--codex-side-fg); display: flex; flex-direction: column;
+  overflow-x: hidden; overflow-y: auto; box-shadow: 1px 0 0 rgba(0,0,0,.25); transition: width .15s ease;
+  font-family: inherit; font-size: 13px; }
+.codex-side-brand { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; color: #FFFFFF;
+  font-weight: 700; font-size: 15px; white-space: nowrap; }
+.codex-side-brand img, .codex-side-brand svg { flex: 0 0 auto; border-radius: 4px; }
+.codex-side-list { list-style: none; margin: 0; padding: 4px 0; flex: 1 1 auto; }
+.codex-side-sec { padding: 14px 18px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--codex-side-muted); white-space: nowrap; }
+.codex-side-item { display: flex; align-items: center; gap: 12px; margin: 1px 8px; padding: 8px 10px; border-radius: 6px;
+  color: var(--codex-side-fg) !important; text-decoration: none !important; white-space: nowrap; }
+.codex-side-item:hover { background: rgba(255,255,255,.07); color: #FFFFFF !important; }
+.codex-side-item.active { background: var(--codex-side-active); color: #FFFFFF !important; }
+.codex-side-ico { flex: 0 0 20px; }
+.codex-side-meta { padding: 8px 18px; font-size: 11px; color: var(--codex-side-muted); line-height: 1.5; }
+.codex-side-meta a { color: var(--codex-side-fg); }
+.codex-side-toggle { display: flex; align-items: center; gap: 12px; margin: 6px 8px 12px; padding: 8px 10px; border: 0;
+  border-radius: 6px; background: transparent; color: var(--codex-side-muted); cursor: pointer; text-align: left;
+  font: inherit; white-space: nowrap; }
+.codex-side-toggle:hover { background: rgba(255,255,255,.07); color: #FFFFFF; }
+.codex-side-item:focus-visible, .codex-side-toggle:focus-visible { outline: 2px solid #93C5FD; outline-offset: 1px; }
+body.codex-side-collapsed .codex-side { width: var(--codex-side-wc); }
+body.codex-side-collapsed .codex-side-label { display: none; }
+body.codex-side-collapsed .codex-side-sec { padding: 8px 0 0; border-top: 1px solid rgba(255,255,255,.08); margin: 6px 12px 0; }
+body.codex-side-collapsed .codex-side-brand { padding-left: 17px; }
+/* Décalage du contenu Splunk (Simple XML) et du site. */
+body.codex-side-on .main-section-body, body.codex-side-on .site-main { margin-left: var(--codex-side-w); transition: margin-left .15s ease; }
+body.codex-side-on.codex-side-collapsed .main-section-body,
+body.codex-side-on.codex-side-collapsed .site-main { margin-left: var(--codex-side-wc); }
+@media print { .codex-side { display: none; } body.codex-side-on .main-section-body, body.codex-side-on .site-main { margin-left: 0; } }
+
+/* ------------------------------------------------------------------------------------------------
+   Langue et thème (pied du menu latéral)
+   ------------------------------------------------------------------------------------------------ */
+.codex-side-prefs { padding: 6px 12px 2px; border-top: 1px solid rgba(255,255,255,.08); }
+.codex-side-choice { display: flex; align-items: center; gap: 4px; margin: 6px 0; }
+.codex-side-choice-ico { display: inline-flex; width: 24px; color: var(--codex-side-muted); }
+.codex-side-choice-ico .codex-side-ico { flex-basis: 18px; width: 18px; height: 18px; }
+.codex-side-opt { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,.14); background: transparent;
+  color: var(--codex-side-fg); border-radius: 5px; padding: 3px 4px; font: inherit; font-size: 11px; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codex-side-opt:hover { background: rgba(255,255,255,.07); color: #FFFFFF; }
+.codex-side-opt.active { background: var(--codex-side-active); border-color: var(--codex-side-active); color: #FFFFFF; }
+.codex-side-opt:focus-visible { outline: 2px solid #93C5FD; outline-offset: 1px; }
+.codex-side-opt[disabled] { opacity: .6; cursor: wait; }
+
+/* Comptes non administrateurs : pas d'édition des tableaux de bord (le droit d'écriture sur les vues est de
+   toute façon réservé aux admins par default.meta ; ceci masque aussi les commandes résiduelles). */
+body.codex-nonadmin .edit-btn, body.codex-nonadmin a.edit-btn, body.codex-nonadmin .btn.edit-btn,
+body.codex-nonadmin [data-test="edit-button"], body.codex-nonadmin .dashboard-view-controls .edit-btn,
+body.codex-nonadmin .edit-menu, body.codex-nonadmin [data-action="edit"], body.codex-nonadmin [data-action="edit-source"],
+body.codex-nonadmin [data-action="edit-permissions"], body.codex-nonadmin [data-action="convert-dashboard"],
+body.codex-nonadmin .edit-ui, body.codex-nonadmin .edit-source, body.codex-nonadmin .edit-perms { display: none !important; }
+
+/* Gouvernance des objets */
+.gov-cards { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
+.gov-card { flex: 1 1 140px; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; background: #FFFFFF; }
+.gov-card-v { font-size: 24px; font-weight: 700; color: #1D4ED8; }
+.gov-card-l { font-size: 12px; color: #475569; }
+.gov-codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.gov-sev { display: inline-block; border-radius: 10px; padding: 0 8px; font-size: 11px; white-space: nowrap; }
+.gov-sev-attention { background: #FEF3C7; color: #92400E; }
+.gov-sev-info { background: #DBEAFE; color: #1E3A8A; }
+.codex-panel-help { display: block; margin: 0 0 6px; line-height: 1.45; }
+
+/* ------------------------------------------------------------------------------------------------
+   Thème sombre (html.codex-dark, posé par codex_nav.js) : éléments propres à codex. Le reste de Splunk
+   est rendu en sombre par Splunk lui-même (paramètre theme=dark de la vue).
+   ------------------------------------------------------------------------------------------------ */
+html.codex-dark { --codex-side-bg: #0B1220; color-scheme: dark; }
+html.codex-dark #codex-title, html.codex-dark .st-name { color: #F1F5F9; }
+html.codex-dark #codex-status, html.codex-dark .cfg-help, html.codex-dark .codex-hint, html.codex-dark .cfg-count,
+html.codex-dark .st-lbl, html.codex-dark .gl-lbl, html.codex-dark .gl-form h4, html.codex-dark .gov-card-l { color: #A8B3C4; }
+html.codex-dark .codex-tab { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+html.codex-dark .codex-tab.active { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+/* Schémas : fond clair conservé (couleurs du SVG pensées pour un fond blanc). */
+html.codex-dark #codex-figure { background: #F8FAFC; border-color: #334155; }
+html.codex-dark .cfg-section, html.codex-dark .gov-card { background: #111827; border-color: #334155; }
+html.codex-dark .cfg-section h3, html.codex-dark .gov-card-v { color: #93C5FD; }
+html.codex-dark .cfg-actions { background: #171D21; border-color: #334155; }
+html.codex-dark .codex-rules, html.codex-dark .st-rules { background: #1E293B; color: #CBD5E1; border-left-color: #3B82F6; }
+html.codex-dark .codex-rules-title, html.codex-dark .st-rules summary, html.codex-dark .st-pane details summary { color: #93C5FD; }
+html.codex-dark .st-chip { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+html.codex-dark .st-chip-warn { background: #422006; border-color: #B45309; color: #FCD34D; }
+html.codex-dark .st-chip-info { background: #172554; border-color: #2563EB; color: #BFDBFE; }
+html.codex-dark .st-retained td, html.codex-dark .st-hit { background: #052E16 !important; }
+html.codex-dark .st-pre { background: #0F172A; border-color: #334155; color: #E2E8F0; }
+html.codex-dark .st-ok, html.codex-dark .cfg-ok, html.codex-dark .st-summary { color: #4ADE80; }
+html.codex-dark .cfg-bad, html.codex-dark #codex-status.codex-error { color: #F87171; }
+html.codex-dark .cfg-warn, html.codex-dark .st-loser { color: #FBBF24; }
+html.codex-dark .gov-sev-attention { background: #422006; color: #FCD34D; }
+html.codex-dark .gov-sev-info { background: #172554; color: #BFDBFE; }
+html.codex-dark .st-table td, html.codex-dark .cfg-table td { border-color: #334155; }
+html.codex-dark input.cfg-input, html.codex-dark textarea.cfg-textarea, html.codex-dark .st-input,
+html.codex-dark .cfg-select, html.codex-dark #gov-q, html.codex-dark #gov-sev, html.codex-dark #gov-type {
+  background: #0F172A; color: #E2E8F0; border-color: #475569; }
+
+/* Configuration > Source : paramètres avancés repliés, ligne « rôle détecté / source utilisée ». */
+.cfg-adv { margin: 6px 0 10px; }
+.cfg-adv > summary { cursor: pointer; color: #94A3B8; }
+#cfg-src-eff { margin: 2px 0 8px 0; }
+
+/* Configuration > Configuration du TA : aperçu des fichiers générés. */
+.cfg-pre { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px 12px; font-size: 12px;
+  white-space: pre-wrap; max-height: 320px; overflow: auto; }
+html.codex-dark .cfg-pre { background: #0F172A; border-color: #334155; color: #E2E8F0; }
+.codex-rest-down { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid #B91C1C; background: #FEF2F2; color: #7F1D1D; font-weight: 600; }
+html.codex-dark .codex-rest-down { background: #450A0A; color: #FECACA; }
+
+/* Droits : exports réservés à la capacité codex_export ; vue absente du menu du profil. */
+body.codex-noexport #codex-export-docx, body.codex-noexport #codex-export-html,
+body.codex-noexport #mt-docx, body.codex-noexport #mt-html { display: none !important; }
+.codex-view-off { margin: 8px 0 12px; padding: 12px 14px; border-left: 4px solid #1D4ED8; background: #EFF6FF; color: #1E3A8A; font-weight: 600; }
+html.codex-dark .codex-view-off { background: #172554; color: #BFDBFE; }
+body.codex-view-hidden .dashboard-body > *:not(.codex-view-off) { display: none !important; }
+
+/* Configuration : profil et paramètres en lecture seule, matrice du menu par rôle. */
+.cfg-role-note { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid #1D4ED8; background: #EFF6FF; color: #1E3A8A; }
+html.codex-dark .cfg-role-note { background: #172554; color: #BFDBFE; }
+.cfg-locked { opacity: .65; }
+.cfg-menu-table th, .cfg-menu-table td { text-align: center; vertical-align: middle !important; }
+.cfg-menu-table th:first-child, .cfg-menu-table td:first-child { text-align: left; }
+.cfg-menu-table td.cfg-menu-sec { font-weight: 700; text-transform: uppercase; font-size: 11px; color: #64748B; text-align: left; }
+.cfg-menu-table .cfg-menu-del { margin-left: 4px; padding: 0 6px; line-height: 18px; font-size: 12px; }
+.cfg-rights-table td, .cfg-rights-table th { text-align: center; }
+.cfg-rights-table td:first-child, .cfg-rights-table th:first-child { text-align: left; }
+.cfg-yes { color: #15803D; font-weight: 700; }
+.cfg-no { color: #94A3B8; }
+html.codex-dark .cfg-yes { color: #4ADE80; }
+
+/* Configuration : onglets (Documentation, Collecte, Exports, Accès, Général). */
+.cfg-tabpane { display: none; }
+.cfg-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid #E2E8F0; }
+.cfg-tab { position: relative; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 14px; font-size: 14px; color: #475569; cursor: pointer; }
+.cfg-tab:hover { color: #0F172A; }
+.cfg-tab.is-active { color: #1D4ED8; border-bottom-color: #1D4ED8; font-weight: 600; }
+.cfg-tab:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+.cfg-tab-mark { display: none; position: absolute; top: 6px; right: 4px; width: 7px; height: 7px; border-radius: 50%; }
+.cfg-tab.has-dirty .cfg-tab-mark { display: block; background: #1D4ED8; }
+.cfg-tab.has-alert .cfg-tab-mark { display: block; background: #D97706; }
+.cfg-tab.has-alert.has-dirty .cfg-tab-mark { background: #1D4ED8; box-shadow: 0 0 0 2px #D97706; }
+html.codex-dark .cfg-tabs { border-color: #334155; }
+html.codex-dark .cfg-tab { color: #94A3B8; }
+html.codex-dark .cfg-tab:hover { color: #E2E8F0; }
+html.codex-dark .cfg-tab.is-active { color: #93C5FD; border-bottom-color: #93C5FD; }
+
+/* Barre de filtres des pages construites en JavaScript (Explorer un sourcetype, TA métriques), présentée comme les
+   entrées d'un tableau de bord Splunk (Documentation des TA) : au-dessus du panneau, libellé au-dessus de l'entrée. */
+.codex-fieldset { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; padding: 4px 0 12px; }
+.codex-input { display: flex; flex-direction: column; gap: 4px; }
+.codex-input > label { font-size: 12px; font-weight: normal; color: #3C444D; margin: 0; }
+.codex-input select, .codex-input input[type="text"] { width: 220px; height: 32px; box-sizing: border-box; margin: 0;
+  padding: 0 8px; font-size: 13px; color: #3C444D; background: #FFFFFF; border: 1px solid #C3CBD4; border-radius: 3px; box-shadow: none; }
+.codex-input-wide select { width: 340px; }
+.codex-input select:focus, .codex-input input[type="text"]:focus { border-color: #1D4ED8; outline: none; box-shadow: 0 0 0 2px rgba(29, 78, 216, .2); }
+.codex-input-check { justify-content: flex-end; height: 32px; }
+.codex-input-check > label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.codex-input-check input { margin: 0; }
+.codex-fieldset .codex-hint { align-self: flex-end; line-height: 32px; }
+html.codex-dark .codex-input > label { color: #A8B3C4; }
+html.codex-dark .codex-input select, html.codex-dark .codex-input input[type="text"] { background: #0F172A; color: #E2E8F0; border-color: #475569; }
+
+/* Documentation des TA : barre d'onglets de la page sous l'en-tête ; nombre d'alertes sur « TA et alertes ». */
+#codex-pagetabs { margin: 6px 0 0; }
+.cfg-tab-count { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #FEF3C7;
+  color: #92400E; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
+html.codex-dark .cfg-tab-count { background: #422006; color: #FCD34D; }

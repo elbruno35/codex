@@ -1,0 +1,12 @@
+{
+ "%d objet(s) dans local/ d'un TA éditeur : modifications sur place, à déplacer dans un TA de surcharge (sinon masquées ou perdues lors d'une mise à jour)": "%d object(s) in local/ of a vendor add-on: changed in place, move them to an overlay add-on (otherwise hidden or lost on update)",
+ "aucun tag activé : l'eventtype n'alimente aucun data model CIM": "no enabled tag: the eventtype feeds no CIM data model",
+ "défini dans %d apps : une seule définition s'applique (précédence)": "defined in %d apps: only one definition applies (precedence)",
+ "définition de lookup utilisée par aucun LOOKUP- ni aucune recherche lue": "lookup definition used by no LOOKUP- nor any search read",
+ "fichier de lookup utilisé par aucune définition ni recherche": "lookup file used by no definition or search",
+ "le fichier %s n'existe dans aucun dossier lookups/ : le lookup échouera": "file %s exists in no lookups/ folder: the lookup will fail",
+ "macro référencée par aucune recherche lue (eventtypes, macros, recherches, vues)": "macro referenced by no search read (eventtypes, macros, searches, views)",
+ "nom avec espace : les références dans les recherches doivent être entre guillemets": "name with spaces: references in searches must be quoted",
+ "recherche planifiée active (%s) : coût de recherche à valider": "active scheduled search (%s): validate its search cost",
+ "référencé par aucun REPORT-, TRANSFORMS-, RULESET- ou LOOKUP- de props.conf": "referenced by no REPORT-, TRANSFORMS-, RULESET- or LOOKUP- in props.conf"
+}

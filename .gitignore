@@ -1,0 +1,11 @@
+# Artefacts de build et caches
+build/
+dist/
+__pycache__/
+*.pyc
+*.tgz
+*.zip
+# Données internes : TA, lookups, documents générés (ne jamais versionner)
+*.docx
+*.csv
+local/

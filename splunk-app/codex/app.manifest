@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "CODEX — Documentation de la collecte",
+    "id": {
+      "group": null,
+      "name": "codex",
+      "version": "3.4.2"
+    },
+    "author": [
+      {
+        "name": "Service détection SOC",
+        "email": null,
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "CODEX (collecte, découpage, extraction) documente le traitement des logs par les TA installés : technologies, sourcetypes, chaînes d'indexation, champs extraits, correspondance CIM, contrôles de précédence. Export Word pour Confluence.",
+    "classification": {
+      "intendedAudience": "IT",
+      "categories": ["Utilities"],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.md",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": {
+    "splunk": {
+      "Enterprise": ">=9.4"
+    }
+  },
+  "supportedDeployments": ["_standalone", "_distributed", "_search_head_clustering"],
+  "targetWorkloads": ["_search_heads"]
+}

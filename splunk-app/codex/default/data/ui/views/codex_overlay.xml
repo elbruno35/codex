@@ -1,0 +1,79 @@
+<form version="1.1" script="codex_nav.js,codex_i18n_view.js" stylesheet="codex.css" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- Titre et description bilingues (repli sans JavaScript, et libellé du menu de l'app) ; le script
+       codex_i18n_view.js les remplace par la langue de l'utilisateur, traduit les entrées et fixe les
+       jetons codex_lang (fr/en) et t_* dont dépendent les recherches. -->
+  <label>Surcouches · Overlays</label>
+  <description>Pour un TA, chaque directive props.conf est-elle appliquée ou écrasée ? · For one TA, is each props.conf directive applied or overridden?</description>
+  <fieldset submitButton="false" autoRun="true">
+    <input type="dropdown" id="input_ta" token="ta" searchWhenChanged="true">
+      <label>TA</label>
+      <fieldForLabel>label</fieldForLabel>
+      <fieldForValue>name</fieldForValue>
+      <search><query>| codex mode=TA lang=$codex_lang$ | where n_sourcetypes&gt;0 | eval label=name." — ".role | sort name | table name label</query></search>
+    </input>
+    <!-- Filtre sur le champ etat (état court produit par la commande dans la langue demandée) : les choix
+         ci-dessous (français) sont remplacés par le JavaScript par ceux de la langue de l'utilisateur. -->
+    <input type="dropdown" id="input_statut" token="statut" searchWhenChanged="true">
+      <label>Statut · Status</label>
+      <choice value="*">Tous · All</choice>
+      <choice value="écrasé">Écrasés</choice>
+      <choice value="appliqué">Appliqués</choice>
+      <choice value="non appliqué">Non appliqués</choice>
+      <choice value="masqué">Masqués (même TA)</choice>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <single>
+        <title>$t_ov_applied$</title>
+        <search><query>| codex mode=overlay app="$ta$" lang=$codex_lang$ | search etat="$t_etat_applied$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0x65a637"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_ov_overridden$</title>
+        <search><query>| codex mode=overlay app="$ta$" lang=$codex_lang$ | search etat="$t_etat_overridden$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xdc4e41"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_ov_notapplied$</title>
+        <search><query>| codex mode=overlay app="$ta$" lang=$codex_lang$ | search etat="$t_etat_notapplied$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xd97706"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_ov_synth$</title>
+      <table>
+        <!-- Une colonne par état (libellés déjà traduits par la commande), puis en-têtes renommés. -->
+        <search><query>| codex mode=overlay app="$ta$" lang=$codex_lang$ | chart count over stanza by etat | join type=left stanza [| codex mode=overlay app="$ta$" lang=$codex_lang$ | stats values(technologie) as technologie values(autres_TA) as autres_TA by stanza] | table stanza technologie autres_TA * | rename $t_rename_overlay_synth$</query></search>
+        <option name="count">20</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_ov_detail$</title>
+      <table>
+        <search><query>| codex mode=overlay app="$ta$" lang=$codex_lang$ | search etat="$statut$" | table technologie stanza directive contexte etat statut dossier ligne valeur autres_TA | rename $t_rename_overlay$</query></search>
+        <option name="count">50</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <!-- Couleur de la colonne État, dans les deux langues (palette par valeur exacte). -->
+        <format type="color">
+          <colorPalette type="map">{"écrasé":#DC2626,"non appliqué":#D97706,"masqué":#94A3B8,"appliqué":#16A34A,"overridden":#DC2626,"not applied":#D97706,"masked":#94A3B8,"applied":#16A34A}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+</form>

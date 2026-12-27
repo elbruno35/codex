@@ -1,0 +1,13 @@
+codex Report Summary:
+
+         error:  0
+       failure:  0
+future_failure:  0
+       skipped:  0
+not_applicable: 107
+       warning:  7
+       success: 131
+-------------------
+         Total: 245
+
+

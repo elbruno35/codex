@@ -1,0 +1,566 @@
+{
+  "app": "codex",
+  "version": "3.4.2",
+  "generated_by": "analyse statique des imports Python (AST) et des require() JavaScript",
+  "summary": "Dans Splunk : uniquement la bibliothèque standard Python, des modules fournis par Splunk Enterprise et des modules JavaScript fournis par Splunk Web. Le kit du site GitLab Pages (codex/site, copié dans le dépôt GitLab, jamais exécuté par Splunk) embarque RequireJS et jQuery.",
+  "runtime": {
+    "splunk": ">=9.4",
+    "python": [
+      "3.9",
+      "3.13"
+    ],
+    "python_minimum": "3.9"
+  },
+  "python": {
+    "standard_library": [
+      {
+        "module": "argparse",
+        "role": "options de la ligne de commande (script autonome)",
+        "used_by": [
+          "bin/codex/site/tools/build_site.py"
+        ]
+      },
+      {
+        "module": "base64",
+        "role": "transport des fichiers exportés et des images PNG dans les réponses REST",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/export.py",
+          "bin/codex/gitlab.py",
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "colorsys",
+        "role": "teintes des cheminements au-delà de 16 flux dans les schémas",
+        "used_by": [
+          "bin/codex/diagram.py"
+        ]
+      },
+      {
+        "module": "copy",
+        "role": "copie des résultats mémorisés (correspondance CIM par sourcetype) avant de les rendre à l'appelant",
+        "used_by": [
+          "bin/codex/analyze.py"
+        ]
+      },
+      {
+        "module": "csv",
+        "role": "lecture de la lookup des relais syslog et écriture des CSV (alertes, inputs HF)",
+        "used_by": [
+          "bin/codex/simulate.py",
+          "bin/codex/sources.py"
+        ]
+      },
+      {
+        "module": "datetime",
+        "role": "date de génération des documents",
+        "used_by": [
+          "bin/codex/document.py",
+          "bin/codex/docx.py",
+          "bin/codex/metrics.py"
+        ]
+      },
+      {
+        "module": "fnmatch",
+        "role": "testeur de log : lookups match_type = WILDCARD",
+        "used_by": [
+          "bin/codex/simulate.py"
+        ]
+      },
+      {
+        "module": "gzip",
+        "role": "site GitLab Pages : données publiées compressées (.json.gz) pour respecter la taille maximale de Pages",
+        "used_by": [
+          "bin/codex/site/tools/build_site.py"
+        ]
+      },
+      {
+        "module": "hashlib",
+        "role": "empreinte SHA-1 des blobs Git (export GitLab : seuls les fichiers modifiés sont envoyés)",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py",
+          "bin/codex/publish.py",
+          "bin/codex/snapshot.py",
+          "bin/codex_common.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "importlib.util",
+        "role": "site GitLab Pages construit dans Splunk : chargement du script de construction du kit (tools/build_site.py)",
+        "used_by": [
+          "bin/codex/publish_site.py"
+        ]
+      },
+      {
+        "module": "io",
+        "role": "flux mémoire pour CSV, PNG et ZIP",
+        "used_by": [
+          "bin/codex/diagram.py",
+          "bin/codex/docx.py",
+          "bin/codex/publish.py",
+          "bin/codex/sources.py"
+        ]
+      },
+      {
+        "module": "ipaddress",
+        "role": "testeur de log : cidrmatch() et lookups match_type = CIDR",
+        "used_by": [
+          "bin/codex/simulate.py",
+          "bin/codex/spl_eval.py"
+        ]
+      },
+      {
+        "module": "json",
+        "role": "réponses REST, lecture des data models CIM, export JSON",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/export.py",
+          "bin/codex/gitlab.py",
+          "bin/codex/i18n.py",
+          "bin/codex/knowledge.py",
+          "bin/codex/publish.py",
+          "bin/codex/publish_site.py",
+          "bin/codex/simulate.py",
+          "bin/codex/site/tools/build_site.py",
+          "bin/codex/snapshot.py",
+          "bin/codex_command.py",
+          "bin/codex_common.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py",
+          "bin/codex_userprefs.py"
+        ]
+      },
+      {
+        "module": "logging",
+        "role": "journaux de l'app et du TA dans var/log/splunk (indexés dans _internal)",
+        "used_by": [
+          "bin/codex/logs.py"
+        ]
+      },
+      {
+        "module": "logging.handlers",
+        "role": "rotation des journaux (taille maximale et nombre de fichiers réglables par les administrateurs)",
+        "used_by": [
+          "bin/codex/logs.py"
+        ]
+      },
+      {
+        "module": "math",
+        "role": "géométrie des flèches dans les schémas",
+        "used_by": [
+          "bin/codex/diagram.py",
+          "bin/codex/spl_eval.py"
+        ]
+      },
+      {
+        "module": "os",
+        "role": "parcours des dossiers apps/, chemins, variables d'environnement",
+        "used_by": [
+          "bin/codex/analyze.py",
+          "bin/codex/collector_conf.py",
+          "bin/codex/conf.py",
+          "bin/codex/governance.py",
+          "bin/codex/i18n.py",
+          "bin/codex/knowledge.py",
+          "bin/codex/logs.py",
+          "bin/codex/metrics.py",
+          "bin/codex/publish_site.py",
+          "bin/codex/role.py",
+          "bin/codex/simulate.py",
+          "bin/codex/site/tools/build_site.py",
+          "bin/codex/snapshot.py",
+          "bin/codex/sources.py",
+          "bin/codex_command.py",
+          "bin/codex_common.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "pickle",
+        "role": "cache d'analyse persistant (var/run/codex/cache) : démarrage rapide du handler et de la commande",
+        "used_by": [
+          "bin/codex_common.py"
+        ]
+      },
+      {
+        "module": "posixpath",
+        "role": "export GitLab : chemins des fichiers dans le dépôt",
+        "used_by": [
+          "bin/codex/gitlab.py"
+        ]
+      },
+      {
+        "module": "re",
+        "role": "analyse des fichiers .conf et des regex Splunk",
+        "used_by": [
+          "bin/codex/analyze.py",
+          "bin/codex/collector_conf.py",
+          "bin/codex/conf.py",
+          "bin/codex/diagram.py",
+          "bin/codex/document.py",
+          "bin/codex/docx.py",
+          "bin/codex/export.py",
+          "bin/codex/governance.py",
+          "bin/codex/knowledge.py",
+          "bin/codex/metrics.py",
+          "bin/codex/parsers.py",
+          "bin/codex/publish.py",
+          "bin/codex/publish_site.py",
+          "bin/codex/role.py",
+          "bin/codex/simulate.py",
+          "bin/codex/site/tools/build_site.py",
+          "bin/codex/snapshot.py",
+          "bin/codex/sources.py",
+          "bin/codex/spl_eval.py",
+          "bin/codex_common.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_snapshots.py",
+          "bin/codex_userprefs.py"
+        ]
+      },
+      {
+        "module": "shutil",
+        "role": "kit GitLab Pages : construction du site par la CI (build_site.py)",
+        "used_by": [
+          "bin/codex/publish_site.py",
+          "bin/codex/site/tools/build_site.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "socket",
+        "role": "instantanés de configuration : nom de la machine (repli quand serverName est absent)",
+        "used_by": [
+          "bin/codex/snapshot.py"
+        ]
+      },
+      {
+        "module": "ssl",
+        "role": "export GitLab : vérification du certificat, autorité de certification personnalisée",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py"
+        ]
+      },
+      {
+        "module": "struct",
+        "role": "lecture de l'en-tête PNG (dimensions des images insérées dans le .docx)",
+        "used_by": [
+          "bin/codex/docx.py"
+        ]
+      },
+      {
+        "module": "sys",
+        "role": "sys.path, arguments, codes retour",
+        "used_by": [
+          "bin/codex/site/tools/build_site.py",
+          "bin/codex_command.py",
+          "bin/codex_common.py",
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "tempfile",
+        "role": "extraction temporaire des archives ZIP de TA (script autonome)",
+        "used_by": [
+          "bin/codex/publish_site.py"
+        ]
+      },
+      {
+        "module": "threading",
+        "role": "export GitLab : tâche d'export en arrière-plan dans le handler REST",
+        "used_by": [
+          "bin/codex_common.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py"
+        ]
+      },
+      {
+        "module": "time",
+        "role": "export GitLab : horodatage des tâches et de l'historique, attente entre reprises",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py",
+          "bin/codex/snapshot.py",
+          "bin/codex_common.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "traceback",
+        "role": "trace des erreurs dans search.log / splunkd.log",
+        "used_by": [
+          "bin/codex_command.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "unicodedata",
+        "role": "export GitLab : noms de dossiers des technologies sans accents",
+        "used_by": [
+          "bin/codex/publish.py"
+        ]
+      },
+      {
+        "module": "urllib.error",
+        "role": "export GitLab : erreurs HTTP de l'API",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py"
+        ]
+      },
+      {
+        "module": "urllib.parse",
+        "role": "testeur de log : fonction eval urldecode()",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py",
+          "bin/codex/spl_eval.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py",
+          "bin/codex_userprefs.py"
+        ]
+      },
+      {
+        "module": "urllib.request",
+        "role": "export GitLab : appels de l'API REST v4 (proxy HTTPS facultatif)",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/gitlab.py"
+        ]
+      },
+      {
+        "module": "uuid",
+        "role": "export GitLab : identifiant des tâches d'export",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py"
+        ]
+      },
+      {
+        "module": "warnings",
+        "role": "neutralisation des avertissements de compilation des regex",
+        "used_by": [
+          "bin/codex/parsers.py",
+          "bin/codex/simulate.py"
+        ]
+      },
+      {
+        "module": "xml.sax.saxutils",
+        "role": "échappement XML (SVG, HTML, OOXML)",
+        "used_by": [
+          "bin/codex/confluence.py",
+          "bin/codex/diagram.py",
+          "bin/codex/docx.py",
+          "bin/codex/export.py"
+        ]
+      },
+      {
+        "module": "zipfile",
+        "role": "écriture du .docx (archive OOXML) et lecture des TA fournis en ZIP",
+        "used_by": [
+          "bin/codex/docx.py",
+          "bin/codex/publish.py"
+        ]
+      }
+    ],
+    "splunk_provided": [
+      {
+        "module": "splunk.Intersplunk",
+        "provider": "Splunk Enterprise (Python embarqué)",
+        "role": "protocole des commandes de recherche legacy (commande | codex)",
+        "used_by": [
+          "bin/codex_command.py"
+        ]
+      },
+      {
+        "module": "splunk.persistconn.application",
+        "provider": "Splunk Enterprise (Python embarqué)",
+        "role": "handler REST persistant (/services/codex/*, réservé aux écrans de l'app, capacité codex_read)",
+        "used_by": [
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "splunk.rest",
+        "provider": "Splunk Enterprise (Python embarqué)",
+        "role": "appels REST internes de splunkd (configuration des cibles GitLab, coffre storage/passwords, recherches planifiées)",
+        "used_by": [
+          "bin/codex_command.py",
+          "bin/codex_common.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py",
+          "bin/codex_userprefs.py"
+        ]
+      }
+    ],
+    "optional_third_party": [
+      {
+        "name": "Pillow",
+        "license": "MIT-CMU (HPND)",
+        "required": false,
+        "role": "rendu PNG des schémas par le script autonome ; absent de l'app (le navigateur convertit les schémas en PNG). Import protégé : sans Pillow, export SVG/HTML uniquement.",
+        "module": "PIL",
+        "used_by": [
+          "bin/codex/diagram.py"
+        ]
+      }
+    ],
+    "internal_modules": [
+      {
+        "module": "codex",
+        "used_by": [
+          "bin/codex_command.py",
+          "bin/codex_common.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "codex.analyze",
+        "used_by": [
+          "bin/codex_common.py"
+        ]
+      },
+      {
+        "module": "codex.conf",
+        "used_by": [
+          "bin/codex_common.py"
+        ]
+      },
+      {
+        "module": "codex_command",
+        "used_by": [
+          "bin/codex_publish.py"
+        ]
+      },
+      {
+        "module": "codex_common",
+        "used_by": [
+          "bin/codex_command.py",
+          "bin/codex_confluence.py",
+          "bin/codex_publish.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py"
+        ]
+      },
+      {
+        "module": "codex_confluence",
+        "used_by": [
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "codex_publish",
+        "used_by": [
+          "bin/codex_confluence.py",
+          "bin/codex_rest.py",
+          "bin/codex_snapshots.py",
+          "bin/codex_userprefs.py"
+        ]
+      },
+      {
+        "module": "codex_snapshots",
+        "used_by": [
+          "bin/codex_common.py",
+          "bin/codex_rest.py"
+        ]
+      },
+      {
+        "module": "codex_userprefs",
+        "used_by": [
+          "bin/codex_rest.py"
+        ]
+      }
+    ]
+  },
+  "javascript": {
+    "splunk_web_provided": [
+      {
+        "module": "jquery",
+        "role": "requêtes AJAX et manipulation du DOM (fourni par Splunk Web)",
+        "used_by": [
+          "appserver/static/codex.js",
+          "appserver/static/codex_config.js",
+          "appserver/static/codex_governance.js",
+          "appserver/static/codex_metrics.js",
+          "appserver/static/codex_nav.js",
+          "appserver/static/codex_sourcetype.js"
+        ]
+      },
+      {
+        "module": "splunk.util",
+        "role": "construction des URL Splunk Web (make_url) et clé de formulaire CSRF",
+        "used_by": [
+          "appserver/static/codex.js",
+          "appserver/static/codex_config.js",
+          "appserver/static/codex_governance.js",
+          "appserver/static/codex_metrics.js",
+          "appserver/static/codex_prefs.js",
+          "appserver/static/codex_sourcetype.js"
+        ]
+      },
+      {
+        "module": "splunkjs/mvc",
+        "role": "jetons du tableau de bord Simple XML (SplunkJS Stack, fourni par Splunk Web)",
+        "used_by": [
+          "appserver/static/codex.js"
+        ]
+      },
+      {
+        "module": "splunkjs/mvc/searchmanager",
+        "role": "recherche | mcatalog lancée depuis la vue TA métriques (SplunkJS Stack, fourni par Splunk Web)",
+        "used_by": [
+          "appserver/static/codex_metrics.js"
+        ]
+      },
+      {
+        "module": "splunkjs/mvc/simplexml/ready!",
+        "role": "attente du chargement complet du tableau de bord Simple XML",
+        "used_by": [
+          "appserver/static/codex.js",
+          "appserver/static/codex_config.js",
+          "appserver/static/codex_governance.js",
+          "appserver/static/codex_i18n_view.js",
+          "appserver/static/codex_metrics.js",
+          "appserver/static/codex_sourcetype.js"
+        ]
+      }
+    ]
+  },
+  "vendored_third_party": [
+    {
+      "name": "RequireJS",
+      "version": "2.3.7",
+      "license": "MIT",
+      "path": "codex/site/web/vendor/require-2.3.7.js",
+      "role": "chargeur de modules du site GitLab Pages (mêmes scripts que les tableaux de bord de l'app)",
+      "executed_by_splunk": false
+    },
+    {
+      "name": "jQuery",
+      "version": "3.7.1",
+      "license": "MIT",
+      "path": "codex/site/web/vendor/jquery-3.7.1.min.js",
+      "role": "DOM et requêtes du site GitLab Pages (Splunk Web fournit jQuery dans l'app)",
+      "executed_by_splunk": false
+    }
+  ]
+}

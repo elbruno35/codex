@@ -1,0 +1,16 @@
+/* Écran de configuration du collecteur (thèmes clair et sombre de Splunk). */
+#ta-root { max-width: 980px; font-size: 13px; }
+#ta-root .ta-title { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+#ta-root .ta-intro { color: #475569; margin: 0 0 12px; }
+#ta-root h3 { margin: 18px 0 8px; font-size: 14px; font-weight: 600; border-bottom: 1px solid #CBD5E1; padding-bottom: 4px; }
+#ta-root fieldset { border: 0; padding: 0; margin: 0; }
+#ta-root .ta-row { display: grid; grid-template-columns: 260px 1fr; gap: 12px; align-items: start; margin: 6px 0; }
+#ta-root .ta-row > label { padding-top: 5px; font-weight: 500; }
+#ta-root .ta-help { color: #64748B; font-size: 12px; margin-top: 3px; }
+#ta-root input[type=text], #ta-root select { max-width: 100%; }
+#ta-root .ta-actions { margin: 16px 0 8px; }
+#ta-root .ta-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; padding: 8px 12px; border-radius: 6px; }
+#ta-root .ta-bad { color: #B91C1C; }
+@media (max-width: 720px) { #ta-root .ta-row { grid-template-columns: 1fr; } }
+html[data-theme="dark"] #ta-root .ta-intro, html[data-theme="dark"] #ta-root .ta-help { color: #94A3B8; }
+html[data-theme="dark"] #ta-root h3 { border-color: #334155; }

@@ -1,0 +1,17 @@
+<dashboard version="1.1" script="codex_nav.js,codex_config.js" stylesheet="codex.css" hideEdit="true" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- Titre identique dans les deux langues ; description bilingue remplacée par codex_config.js. -->
+  <label>Configuration</label>
+  <description>Paramètres de l'app CODEX · CODEX app settings (local/codex_settings.conf).</description>
+  <row>
+    <panel>
+      <html>
+        <!-- Page en onglets (codex_config.js) : Documentation, Collecte, Exports, Accès, Général ; onglets ouverts selon le rôle. -->
+        <div id="cfg-root"><p>…</p></div>
+        <!-- Onglet Exports : cibles GitLab (codex_gitlab.js) et Confluence (codex_confluence.js). -->
+        <div id="gl-root" class="cfg-tabpane" data-tab="exports"></div>
+        <div id="cf-root" class="cfg-tabpane" data-tab="exports"></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

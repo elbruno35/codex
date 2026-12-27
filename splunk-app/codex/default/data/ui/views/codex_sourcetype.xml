@@ -1,0 +1,16 @@
+<dashboard version="1.1" script="codex_nav.js,codex_sourcetype.js" stylesheet="codex.css" hideEdit="true" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- Explorer un sourcetype : traitement du log, déclarations d'un champ dans l'ordre d'exécution et testeur de
+       log d'exemple. Titre et description bilingues (libellé du menu) ; codex_sourcetype.js construit la page
+       dans la langue de l'utilisateur à partir des routes REST /services/codex/sourcetypes, /explain et /test.
+       Paramètres d'URL acceptés : ?st=<sourcetype>&field=<champ>. -->
+  <label>Explorer un sourcetype · Sourcetype explorer</label>
+  <description>Traitement d'un log, déclarations d'un champ dans l'ordre d'exécution et test d'un log d'exemple · Log processing, field declarations in execution order and sample log tester.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="st-root"><p>…</p></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

@@ -1,0 +1,7 @@
+{
+ "Instantanés des HF : %s": "HF snapshots: %s",
+ "Instantanés des HF : aucun instantané synchronisé": "HF snapshots: no snapshot synchronised",
+ "aucun instantané dans l'index": "no snapshot in the index",
+ "mode=snapshot_sync : jeton de session indisponible (passauth = true attendu)": "mode=snapshot_sync: session token unavailable (passauth = true expected)",
+ "source de configuration locale : synchronisation inutile": "local configuration source: no synchronisation needed"
+}

@@ -1,0 +1,13 @@
+<dashboard version="1.1" script="codex_ta_config.js" stylesheet="codex_ta.css" hideEdit="true">
+  <!-- Configuration du collecteur (administrateurs de l'app) : API natives de Splunk uniquement
+       (configs/conf-codex_collector et data/inputs/codex_collector), aucun point d'accès propre au TA. -->
+  <label>Configuration du collecteur</label>
+  <description>CODEX — Collecteur (TA) · Collector settings</description>
+  <row>
+    <panel>
+      <html>
+        <div id="ta-root"><p>…</p></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

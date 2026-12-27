@@ -1,0 +1,13 @@
+<nav search_view="search" color="#1D4ED8">
+  <!-- Les libellés du menu sont ceux des vues (<label>), bilingues et courts : Splunk ne permet pas de
+       les traduire dynamiquement. Le titre affiché dans chaque vue est, lui, traduit par le JavaScript. -->
+  <view name="codex_dashboard" default="true"/>
+  <view name="codex_sourcetype"/>
+  <view name="codex_metrics"/>
+  <view name="codex_health"/>
+  <view name="codex_alerts"/>
+  <view name="codex_overlay"/>
+  <view name="codex_governance"/>
+  <view name="codex_config"/>
+  <view name="search"/>
+</nav>

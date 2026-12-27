@@ -1,0 +1,217 @@
+<form version="1.1" script="codex_nav.js,codex.js" stylesheet="codex.css" hideEdit="false" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- Titre et description bilingues (repli sans JavaScript, et libellé du menu de l'app) ; codex.js les
+       remplace par la langue de l'utilisateur et fixe les jetons codex_lang (fr/en) et t_* (titres de
+       panneaux, valeurs calculées en SPL, listes « rename » des en-têtes) dont dépendent les recherches. -->
+  <label>Documentation des TA · TA documentation</label>
+  <description>Configuration installée sur ce search head · Configuration installed on this search head.</description>
+  <fieldset submitButton="false" autoRun="true">
+    <!-- Libellés d'entrées bilingues remplacés par le JavaScript (id = clé de traduction, voir codex_i18n.js). -->
+    <input type="dropdown" id="input_tech" token="tech" searchWhenChanged="true">
+      <label>Technologie · Technology</label>
+      <fieldForLabel>label</fieldForLabel>
+      <fieldForValue>key</fieldForValue>
+      <search>
+        <query>| codex lang=$codex_lang$ | eval label=technologie." (".nb_sourcetypes." st)" | sort technologie | table key label</query>
+      </search>
+    </input>
+    <input type="dropdown" id="input_st" token="st" searchWhenChanged="true">
+      <label>Sourcetype final · Final sourcetype</label>
+      <choice value="*">Tous · All</choice>
+      <default>*</default>
+      <fieldForLabel>sourcetype</fieldForLabel>
+      <fieldForValue>sourcetype</fieldForValue>
+      <search>
+        <query>| codex technology="$tech$" mode=sourcetypes lang=$codex_lang$ | search role="$t_role_final$" | table sourcetype</query>
+      </search>
+    </input>
+  </fieldset>
+  <!-- Page en onglets (barre #codex-pagetabs, écrite par codex.js) : chaque ligne ci-dessous dépend du jeton
+       de son onglet (tab_figs, tab_ta, tab_collect, tab_st, tab_fields, tab_index), seul l'onglet choisi est
+       affiché. L'en-tête (technologie, exports) reste visible. -->
+  <row>
+    <panel>
+      <!-- Textes de ce panneau écrits par codex.js (pas de jeton : le panneau serait redessiné). -->
+      <html>
+        <div id="codex-head">
+          <div id="codex-title">…</div>
+          <div id="codex-actions">
+            <button class="btn btn-primary" id="codex-export-docx" disabled="disabled">Word</button>
+            <button class="btn" id="codex-export-html" disabled="disabled">HTML</button>
+            <span id="codex-status"></span>
+          </div>
+        </div>
+        <div id="codex-pagetabs" class="cfg-tabs" role="tablist"></div>
+      </html>
+    </panel>
+  </row>
+  <row depends="$tab_figs$">
+    <panel>
+      <!-- Schémas : pas de jeton dans ce panneau (il serait redessiné et perdrait les schémas affichés). -->
+      <html>
+        <!-- Rappel des précédences Splunk (texte écrit par codex.js dans la langue de l'utilisateur). -->
+        <div id="codex-precedence" class="codex-precedence"></div>
+        <div id="codex-tabs"></div>
+        <div id="codex-tab-rules"></div>
+        <div id="codex-figure"></div>
+      </html>
+    </panel>
+  </row>
+  <row depends="$tab_ta$">
+    <panel>
+      <title>$t_dash_apps$</title>
+      <table>
+        <search><query>| codex technology="$tech$" mode=apps lang=$codex_lang$ | rename $t_rename_apps$</query></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+    <panel>
+      <title>$t_dash_alerts$</title>
+      <table>
+        <search>
+          <query>| codex technology="$tech$" mode=alerts lang=$codex_lang$ | eval tri=case(severite="$t_sev_block$",0,severite="$t_sev_warn$",1,true(),2) | sort tri | fields - tri | rename $t_rename_alerts$</query>
+          <!-- Nombre d'alertes : affiché sur l'onglet « TA et alertes » (codex.js). -->
+          <done>
+            <set token="nb_alerts">$job.resultCount$</set>
+          </done>
+        </search>
+        <option name="count">10</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <!-- Couleurs par valeur, dans les deux langues (sans attribut field : la colonne est renommée). -->
+        <format type="color">
+          <colorPalette type="map">{"bloquant":#DC2626,"attention":#D97706,"info":#0284C7,"blocking":#DC2626,"warning":#D97706}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+  <!-- TA d'autres technologies qui peuvent détourner des logs : panneau affiché seulement s'il y en a. -->
+  <row depends="$tab_ta$,$show_diverters$">
+    <panel>
+      <title>$t_dash_diverters$</title>
+      <table>
+        <search>
+          <query>| codex technology="$tech$" mode=diverters lang=$codex_lang$ | rename $t_rename_diverters$</query>
+          <done>
+            <condition match="$job.resultCount$ &gt; 0">
+              <set token="show_diverters">1</set>
+            </condition>
+            <condition>
+              <unset token="show_diverters"></unset>
+            </condition>
+          </done>
+        </search>
+        <option name="count">10</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_collect$">
+    <panel>
+      <title>$t_dash_indexes$</title>
+      <table>
+        <!-- Valeurs de statut et d'écart calculées en SPL : traduites par jetons (t_idx_*, t_ecart_*). -->
+        <search>
+          <query>| codex technology="$tech$" mode=indexes lang=$codex_lang$
+| eval statut="$t_idx_declared$"
+| append [| tstats count where index=* earliest=-7d@d latest=now by index sourcetype | eval statut="$t_idx_observed$"]
+| stats values(statut) as statut values(entree) as entree values(origine) as origine values(condition) as condition sum(count) as evenements_7j by sourcetype index
+| search [| codex technology="$tech$" mode=sourcetypes lang=$codex_lang$ | search role="$t_role_final$" | fields sourcetype | format]
+| eval ecart=case(mvcount(statut)=2, "$t_ecart_ok$", statut="$t_idx_declared$", "$t_ecart_never$", true(), "$t_ecart_undeclared$")
+| fillnull value=0 evenements_7j
+| table sourcetype index ecart evenements_7j condition origine entree
+| sort sourcetype index
+| rename $t_rename_indexes$</query>
+        </search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <format type="color">
+          <colorPalette type="map">{"conforme":#16A34A,"déclaré, jamais observé":#D97706,"observé, non déclaré":#DC2626,"compliant":#16A34A,"declared, never observed":#D97706,"observed, not declared":#DC2626}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_collect$">
+    <panel>
+      <title>$t_dash_inputs$</title>
+      <table>
+        <search><query>| codex technology="$tech$" mode=inputs lang=$codex_lang$ | rename hf as origine, app as TA, where as declaration | table origine TA stanza type index sourcetype disabled interval declaration | rename $t_rename_inputs$</query></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_st$">
+    <panel>
+      <title>$t_dash_sourcetypes$</title>
+      <table>
+        <!-- La colonne sourcetype n'est pas renommée : le clic ($row.sourcetype$) en dépend. -->
+        <search><query>| codex technology="$tech$" mode=sourcetypes lang=$codex_lang$ | table sourcetype role collecte vers provenance kv_mode nb_champs nb_champs_attendus dynamique cim nb_sedcmd nb_transforms nb_ruleset | rename $t_rename_sourcetypes$</query></search>
+        <option name="count">20</option>
+        <option name="drilldown">cell</option>
+        <drilldown>
+          <condition field="sourcetype">
+            <set token="form.st">$row.sourcetype$</set>
+          </condition>
+        </drilldown>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_st$">
+    <panel>
+      <!-- Couverture CIM : pour chaque dataset atteint par les tags du sourcetype, champs attendus (hors
+           enrichissement Asset & Identity d'ES) produits / manquants. Pourcentage coloré. -->
+      <title>$t_dash_cim$ ($st$)</title>
+      <table>
+        <search><query>| codex technology="$tech$" mode=cim sourcetype="$st$" lang=$codex_lang$ | sort pct | table sourcetype modele dataset couverture pct manquants remarque | rename $t_rename_cim$</query></search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <format type="color" field="%">
+          <colorPalette type="list">[#DC2626,#D97706,#16A34A]</colorPalette>
+          <scale type="threshold">50,80</scale>
+        </format>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_fields$">
+    <panel>
+      <title>$t_dash_fields$ ($st$)</title>
+      <input type="text" id="input_champ" token="champ" searchWhenChanged="true">
+        <label>Filtrer un champ · Filter a field</label>
+        <default>*</default>
+      </input>
+      <table>
+        <search><query>| codex technology="$tech$" mode=fields sourcetype="$st$" lang=$codex_lang$ | search champ="$champ$" | table sourcetype champ methode phase ordre configuration sources definie_dans ligne cim condition remarque ecrase | rename $t_rename_fields$</query></search>
+        <option name="count">50</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">cell</option>
+        <!-- Clic sur un nom de champ (colonne « Champ » en français, « Field » en anglais) : ouvre l'explorateur de
+             sourcetype sur ce champ (toutes ses déclarations dans l'ordre d'exécution, déclaration retenue, test). -->
+        <drilldown>
+          <condition field="Champ">
+            <link target="_blank">/app/codex/codex_sourcetype?st=$row.sourcetype|u$&amp;field=$click.value2|u$</link>
+          </condition>
+          <condition field="Field">
+            <link target="_blank">/app/codex/codex_sourcetype?st=$row.sourcetype|u$&amp;field=$click.value2|u$</link>
+          </condition>
+          <condition></condition>
+        </drilldown>
+      </table>
+    </panel>
+  </row>
+  <row depends="$tab_index$">
+    <panel>
+      <title>$t_dash_index$</title>
+      <table>
+        <search><query>| codex technology="$tech$" mode=index lang=$codex_lang$ | table sourcetype etape directive valeur definie_dans ligne ecrase | rename $t_rename_index$</query></search>
+        <option name="count">30</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</form>

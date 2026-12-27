@@ -1,0 +1,41 @@
+# Jobs du site de documentation des TA (GitLab Pages) — fourni par l'app Splunk codex (kit du site).
+#
+# L'export de l'app est dans le dossier « __CODEX_DIR__ » du projet : ce fichier n'est PAS lu
+# directement par GitLab. Il est inclus depuis le .gitlab-ci.yml à la RACINE du projet :
+#
+#   include:
+#     - local: "__CODEX_DIR__/.codex-site/gitlab-ci.yml"
+#
+# Le job « pages » publie le site (branche par défaut seulement) ; « codex-check » contrôle la cohérence
+# des dossiers sur les autres branches et dans les merge requests. Étapes utilisées : test et deploy
+# (étapes par défaut de GitLab ; si le .gitlab-ci.yml racine définit « stages », elles doivent y figurer).
+# Image : Python 3 standard ; définir la variable CI/CD CODEX_CI_IMAGE (image du registre interne) si
+# les runners n'accèdent pas à Docker Hub.
+
+variables:
+  CODEX_DIR: "__CODEX_DIR__"
+
+codex-check:
+  stage: test
+  image: ${CODEX_CI_IMAGE}
+  variables:
+    CODEX_CI_IMAGE: "python:3.12-alpine"
+  script:
+    - python3 "$CODEX_DIR/.codex-site/tools/build_site.py" --check
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      changes:
+        - "__CODEX_DIR__/**/*"
+
+pages:
+  stage: deploy
+  image: ${CODEX_CI_IMAGE}
+  variables:
+    CODEX_CI_IMAGE: "python:3.12-alpine"
+  script:
+    - python3 "$CODEX_DIR/.codex-site/tools/build_site.py" --out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

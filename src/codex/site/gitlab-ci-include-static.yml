@@ -1,0 +1,33 @@
+# Jobs du site de documentation des TA (GitLab Pages) — fourni par l'app Splunk codex (kit du site).
+# Mode « site construit dans Splunk » : le site déjà construit est dans « __CODEX_DIR__/_site » ; le job
+# « pages » le copie dans public/ avec l'image par défaut du runner (rien n'est téléchargé ni installé).
+#
+# Ce fichier n'est PAS lu directement par GitLab : l'inclure depuis le .gitlab-ci.yml à la RACINE du projet :
+#
+#   include:
+#     - local: "__CODEX_DIR__/.codex-site/gitlab-ci.yml"
+#
+# Étapes utilisées : test et deploy (si le .gitlab-ci.yml racine définit « stages », elles doivent y figurer).
+
+variables:
+  CODEX_DIR: "__CODEX_DIR__"
+
+codex-check:
+  stage: test
+  script:
+    - test -f "$CODEX_DIR/_site/index.html" && test -f "$CODEX_DIR/_site/data/technologies.json.gz"
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      changes:
+        - "__CODEX_DIR__/**/*"
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -R "$CODEX_DIR/_site/." public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

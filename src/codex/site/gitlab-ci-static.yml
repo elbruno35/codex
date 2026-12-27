@@ -1,0 +1,38 @@
+# Site de documentation des TA (GitLab Pages) — fourni par l'app Splunk codex (kit du site).
+# Mode « site construit dans Splunk » (réglage « Construction du site » de la cible) : l'export écrit le site
+# déjà construit dans _site/ ; le job « pages » se contente de le copier dans public/.
+# Aucune image n'est demandée : le runner utilise son image par défaut (shell et cp suffisent), rien n'est
+# téléchargé ni installé. GitLab 17.0 et suivants.
+# CODEX_DIR : dossier du dépôt qui contient l'export (« . » = racine du projet).
+
+variables:
+  CODEX_DIR: "__CODEX_DIR__"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - test
+  - deploy
+
+codex-check:
+  stage: test
+  script:
+    - test -f "$CODEX_DIR/_site/index.html" && test -f "$CODEX_DIR/_site/data/technologies.json.gz"
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -R "$CODEX_DIR/_site/." public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

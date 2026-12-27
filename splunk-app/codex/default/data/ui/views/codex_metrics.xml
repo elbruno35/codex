@@ -1,0 +1,17 @@
+<dashboard version="1.1" script="codex_nav.js,codex_metrics.js" stylesheet="codex.css" hideEdit="true" hideAppBar="true">
+  <!-- Menu : barre latérale gauche à icônes (codex_nav.js) ; la barre d'application horizontale est masquée (hideAppBar). -->
+  <!-- TA de type métrique : fonctionnement des métriques dans Splunk et documentation des TA déclarés
+       « TA métrique » (page Configuration). Seuls leurs sourcetypes de métriques sont documentés ici ; leurs
+       sourcetypes d'événements restent dans la documentation des TA. codex_metrics.js construit la page dans la
+       langue de l'utilisateur à partir des routes REST /services/codex/metrics et /metrics_export, et compare
+       les métriques déclarées à celles observées (| mcatalog, 7 jours). Paramètre d'URL accepté : ?app=<TA>. -->
+  <label>TA métriques · Metric TAs</label>
+  <description>Fonctionnement des métriques, collecte, conversion, métriques et dimensions, usage et comparaison déclaré / observé · How metrics work, collection, conversion, metrics and dimensions, usage and declared / observed comparison.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="mt-root"><p>…</p></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

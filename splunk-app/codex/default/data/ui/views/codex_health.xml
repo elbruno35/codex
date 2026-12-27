@@ -1,0 +1,199 @@
+<form version="1.1" script="codex_nav.js,codex_i18n_view.js" stylesheet="codex.css" hideEdit="true" hideAppBar="true">
+  <!-- Santé de l'ingestion : confronte la documentation des TA (| codex mode=declared : sourcetypes et index
+       attendus) aux données réellement indexées, et signale les problèmes d'ingestion vus par splunkd.
+       Lecture seule, recherches standard sur les index de l'utilisateur et _internal (rôle avec accès à
+       _internal requis pour la qualité des données, le débit et les files d'attente).
+       Qualité des données : messages WARN/ERROR des composants LineBreakingProcessor (coupure des événements),
+       DateParserVerbose (horodatage) et AggregatorMiningProcessor (agrégation des lignes) de splunkd.log,
+       sourcetype lu dans le message (data_sourcetype) ou dans son contexte « source::…|host::…|sourcetype| ».
+       Les jetons t_* (libellés, valeurs de statut, en-têtes) sont fixés par codex_i18n_view.js. -->
+  <label>Santé de l'ingestion · Ingestion health</label>
+  <description>Sourcetypes documentés et observés, qualité des données, latence, débit, hôtes silencieux · Documented vs observed sourcetypes, data quality, latency, throughput, silent hosts.</description>
+  <search id="base_obs">
+    <query><![CDATA[| codex mode=declared lang=$codex_lang$ | where role="final" | rename index AS attendus | eval declare=1
+| append [| tstats count max(_time) AS dernier where index=* by sourcetype index]
+| stats max(declare) AS declare values(technologie) AS technologie values(attendus) AS attendus sum(count) AS evenements max(dernier) AS dernier values(index) AS observes by sourcetype
+| eval evenements=coalesce(evenements, 0), inactif=if(isnull(dernier), null(), now() - dernier)
+| eval inattendus=if(isnull(attendus) OR isnull(observes), null(), mvmap(observes, if(isnull(mvfind(attendus, "^" . observes . "$$")), observes, null())))
+| eval statut=case(declare=1 AND evenements=0, "$t_hs_silent$", inactif>$silence$, "$t_hs_late$", isnotnull(inattendus), "$t_hs_index$", isnull(declare), "$t_hs_undoc$", true(), "$t_hs_ok$")
+| eval tri=case(statut="$t_hs_silent$", 0, statut="$t_hs_late$", 1, statut="$t_hs_index$", 2, statut="$t_hs_undoc$", 3, true(), 4)
+| eval dernier=if(isnull(dernier), "", strftime(dernier, "%Y-%m-%d %H:%M"))
+| sort 0 tri sourcetype
+| table statut sourcetype technologie evenements dernier attendus observes inattendus]]></query>
+    <earliest>$period.earliest$</earliest>
+    <latest>$period.latest$</latest>
+  </search>
+  <search id="base_dq">
+    <query><![CDATA[index=_internal source=*splunkd.log* (log_level=WARN OR log_level=ERROR) (component=LineBreakingProcessor OR component=DateParserVerbose OR component=AggregatorMiningProcessor)
+| rex field=event_message "Context: source(::|=)(?<context_source>[^\|]*?)\|host(::|=)(?<context_host>[^\|]*?)\|(?<context_sourcetype>[^\|]*?)\|"
+| eval data_sourcetype=coalesce(data_sourcetype, context_sourcetype), data_host=coalesce(data_host, context_host)
+| stats count(eval(component="LineBreakingProcessor")) AS coupure count(eval(component="DateParserVerbose")) AS horodatage count(eval(component="AggregatorMiningProcessor")) AS agregation dc(data_host) AS hotes values(data_host) AS exemples by data_sourcetype
+| eval total=coupure + horodatage + agregation, exemples=mvindex(exemples, 0, 4)
+| sort 0 - total]]></query>
+    <earliest>$period.earliest$</earliest>
+    <latest>$period.latest$</latest>
+  </search>
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="period" id="input_period" searchWhenChanged="true">
+      <label>Période · Period</label>
+      <default><earliest>-24h@h</earliest><latest>now</latest></default>
+    </input>
+    <input type="dropdown" token="silence" id="input_silence" searchWhenChanged="true">
+      <label>Silencieux après · Silent after</label>
+      <choice value="3600">1 h</choice>
+      <choice value="14400">4 h</choice>
+      <choice value="86400">24 h</choice>
+      <choice value="604800">7 j · 7 d</choice>
+      <default>86400</default>
+    </input>
+    <input type="dropdown" token="statut" id="input_hstatut" searchWhenChanged="true">
+      <label>Statut · Status</label>
+      <choice value="*">Tous · All</choice>
+      <default>*</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <single>
+        <title>$t_h_card_silent$</title>
+        <search base="base_obs"><query>| where statut="$t_hs_silent$" OR statut="$t_hs_late$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xdc4e41"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_h_card_index$</title>
+        <search base="base_obs"><query>| where statut="$t_hs_index$" | stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xf8be34"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_h_card_undoc$</title>
+        <search base="base_obs"><query>| where statut="$t_hs_undoc$" | stats count</query></search>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>$t_h_card_dq$</title>
+        <search base="base_dq"><query>| stats count</query></search>
+        <option name="colorMode">block</option><option name="useColors">1</option>
+        <option name="rangeColors">["0x65a637","0xf8be34"]</option><option name="rangeValues">[0]</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_h_obs$</title>
+      <html><div class="codex-hint codex-panel-help">$t_h_obs_help$</div></html>
+      <table>
+        <search base="base_obs"><query>| search statut="$statut$" | fields - tri | rename $t_rename_health_obs$</query></search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+        <format type="color">
+          <colorPalette type="map">{"silencieux":#DC4E41,"silent":#DC4E41,"en retard":#F1813F,"late":#F1813F,"index inattendu":#F8BE34,"unexpected index":#F8BE34,"non documenté":#5379AF,"undocumented":#5379AF,"OK":#65A637}</colorPalette>
+        </format>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_h_dq$</title>
+      <html><div class="codex-hint codex-panel-help">$t_h_dq_help$</div></html>
+      <table>
+        <search base="base_dq"><query>| join type=left data_sourcetype [| codex mode=declared lang=$codex_lang$ | rename sourcetype AS data_sourcetype | stats values(technologie) AS technologie by data_sourcetype] | table data_sourcetype technologie total coupure horodatage agregation hotes exemples | rename $t_rename_health_dq$</query></search>
+        <option name="count">20</option>
+        <option name="wrap">true</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_h_lat$</title>
+      <html><div class="codex-hint codex-panel-help">$t_h_lat_help$</div></html>
+      <table>
+        <search>
+          <query><![CDATA[index=* | eval latence=_indextime - _time
+| stats count avg(latence) AS moy perc95(latence) AS p95 max(latence) AS max min(latence) AS min by sourcetype
+| foreach moy p95 max min [eval <<FIELD>>=round('<<FIELD>>', 1)]
+| sort 0 - p95 | head 50 | rename $t_rename_health_lat$]]></query>
+          <earliest>-15m</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="count">15</option>
+        <option name="drilldown">none</option>
+        <format type="color" field="p95 (s)">
+          <colorPalette type="list">[#65A637,#F8BE34,#DC4E41]</colorPalette>
+          <scale type="threshold">60,600</scale>
+        </format>
+      </table>
+    </panel>
+    <panel>
+      <title>$t_h_thru$</title>
+      <chart>
+        <search>
+          <query>index=_internal source=*metrics.log* group=per_sourcetype_thruput | eval mo=kb/1024 | timechart sum(mo) AS mo by series limit=10 useother=t</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.axisTitleX.visibility">collapsed</option>
+        <option name="charting.axisTitleY.text">Mo / MB</option>
+        <option name="charting.legend.placement">bottom</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_h_hosts$</title>
+      <table>
+        <search>
+          <query><![CDATA[| tstats max(_time) AS dernier count where index=* earliest=-7d by host
+| eval inactif=now() - dernier | where inactif>$silence$
+| eval inactif_h=round(inactif / 3600, 1), dernier=strftime(dernier, "%Y-%m-%d %H:%M")
+| sort 0 - inactif | table host dernier inactif_h count | rename $t_rename_health_hosts$]]></query>
+        </search>
+        <option name="count">15</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+    <panel>
+      <title>$t_h_queues$</title>
+      <table>
+        <search>
+          <query>index=_internal source=*metrics.log* group=queue blocked=true | stats count AS blocages latest(_time) AS dernier by host name | eval dernier=strftime(dernier, "%Y-%m-%d %H:%M") | sort 0 - blocages | rename $t_rename_health_queues$</query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="count">15</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>$t_h_drift$</title>
+      <html><div class="codex-hint codex-panel-help">$t_h_drift_help$</div></html>
+      <table>
+        <search>
+          <query><![CDATA[index=_configtracker sourcetype=splunk_configuration_change
+| spath output=chemin path=data.path | spath output=action path=data.action
+| rex field=chemin "etc[\\/](?:apps|manager-apps|peer-apps|deployment-apps)[\\/](?<app>[^\\/]+)[\\/](?<couche>default|local|metadata)[\\/](?<fichier>[^\\/]+)$$"
+| where isnotnull(app) AND app!="codex" AND app!="TA-codex"
+| stats count AS modifications values(action) AS actions latest(_time) AS dernier by host app couche fichier
+| eval dernier=strftime(dernier, "%Y-%m-%d %H:%M") | sort 0 - dernier
+| rename $t_rename_health_drift$]]></query>
+          <earliest>$period.earliest$</earliest>
+          <latest>$period.latest$</latest>
+        </search>
+        <option name="count">15</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</form>

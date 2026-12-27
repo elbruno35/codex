@@ -1,0 +1,18 @@
+# Lecture : tous les utilisateurs (le TA ne contient aucune donnée) ; écriture : administrateurs de l'app.
+[]
+access = read : [ * ], write : [ admin, sc_admin, codex_admin ]
+export = none
+
+# Écran de configuration : administrateurs de l'app seulement.
+[views/codex_ta_config]
+access = read : [ admin, sc_admin, codex_admin ], write : [ admin, sc_admin, codex_admin ]
+
+[codex_collector]
+access = read : [ admin, sc_admin, codex_admin ], write : [ admin, sc_admin, codex_admin ]
+
+# Le sourcetype des instantanés doit être connu partout où il est indexé (HF, indexeurs).
+[props]
+export = system
+
+[indexes]
+export = system

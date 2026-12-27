@@ -1,0 +1,30 @@
+# Droits sur les objets de l'app (rôles décrits dans default/authorize.conf).
+# Lecture : administrateurs Splunk et rôles codex_* ; écriture (vues, paramètres de l'app) : administrateurs
+# Splunk et codex_admin. L'écriture sur les vues commande le bouton « Modifier » (Edit) des tableaux de bord.
+[]
+access = read : [ admin, sc_admin, codex_admin, codex_datamgmt, codex_user, codex_service ], write : [ admin, sc_admin, codex_admin ]
+export = none
+
+[commands/codex]
+access = read : [ admin, sc_admin, codex_admin, codex_datamgmt, codex_user, codex_service ], write : [ admin, sc_admin, codex_admin ]
+export = none
+
+# Page de configuration : administrateurs de l'app (tout) et Data management (lecture, modification de la lookup,
+# du regroupement et du nom affiché dans les exports par le handler REST de l'app).
+[views/codex_config]
+access = read : [ admin, sc_admin, codex_admin, codex_datamgmt ], write : [ admin, sc_admin, codex_admin ]
+
+# Préférences des utilisateurs (KV store) : accès par le handler REST de l'app seulement (jeton système).
+[collections/codex_user_prefs]
+access = read : [ admin, sc_admin ], write : [ admin, sc_admin ]
+export = none
+
+# Instantanés de configuration : lus par le moteur avec le jeton de la recherche (commande | codex) ou le jeton
+# système (handler) ; écrits par le handler seulement.
+[collections/codex_snapshot]
+access = read : [ admin, sc_admin, codex_admin, codex_datamgmt, codex_user, codex_service ], write : [ admin, sc_admin ]
+export = none
+
+[savedsearches/codex_snapshot_sync]
+access = read : [ admin, sc_admin, codex_admin, codex_datamgmt ], write : [ admin, sc_admin, codex_admin ]
+owner = nobody

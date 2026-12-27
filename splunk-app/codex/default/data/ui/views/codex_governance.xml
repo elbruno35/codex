@@ -1,0 +1,14 @@
+<dashboard version="1.1" script="codex_nav.js,codex_governance.js" stylesheet="codex.css" hideEdit="true" hideAppBar="true">
+  <!-- Gouvernance des knowledge objects des apps lues par CODEX : synthèse, constats d'hygiène, inventaire,
+       partage et propriétaires, lookups. Lecture seule ; page construite par codex_governance.js à partir de la
+       route REST /services/codex/governance (rapport du moteur, src/codex/governance.py). -->
+  <label>Gouvernance des objets · Object governance</label>
+  <description>Inventaire, partage, propriétaires et contrôles d'hygiène des knowledge objects · Inventory, sharing, owners and hygiene checks of knowledge objects.</description>
+  <row>
+    <panel>
+      <html>
+        <div id="gov-root"><p>…</p></div>
+      </html>
+    </panel>
+  </row>
+</dashboard>

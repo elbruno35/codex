@@ -1,0 +1,65 @@
+/* codex — site statique : habillage proche de Splunk Web (thème clair) + éléments absents du site. */
+html, body { margin: 0; padding: 0; background: #EEF1F5; color: #1F2937;
+  font-family: "Splunk Platform Sans", "Proxima Nova", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 13px; }
+a { color: #1D4ED8; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #1A1C20; color: #E5E7EB;
+  padding: 8px 18px; }
+.site-nav a { color: #D1D5DB; text-decoration: none; padding: 4px 2px; border-bottom: 2px solid transparent; }
+.site-nav a.active, .site-nav a:hover { color: #FFFFFF; border-bottom-color: #65A637; }
+.site-brand { font-weight: 700; color: #FFFFFF; margin-right: 10px; }
+.site-meta { margin-left: auto; font-size: 11px; color: #9CA3AF; }
+.site-meta a { color: #9CA3AF; border: 0; }
+.site-main { padding: 12px 18px 40px; max-width: 1800px; margin: 0 auto; }
+.dashboard-header h2 { font-size: 22px; font-weight: 500; margin: 6px 0 2px; color: #111827; }
+.dashboard-header .description { margin: 0 0 10px; color: #4B5563; }
+.site-fieldset { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin: 6px 0 12px; }
+.site-input { display: flex; flex-direction: column; gap: 3px; }
+.site-input label { font-size: 12px; color: #374151; }
+.site-input select, .site-input input { min-width: 240px; padding: 5px 6px; border: 1px solid #C3CBD4; border-radius: 3px;
+  background: #FFFFFF; font-size: 13px; }
+.site-panel { background: #FFFFFF; border: 1px solid #D9DEE4; border-radius: 3px; padding: 12px 14px; margin: 0 0 12px;
+  min-width: 0; flex: 1 1 0; overflow-x: auto; }
+.site-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-row > .site-panel { flex: 1 1 380px; }
+.site-panel-title { font-size: 15px; font-weight: 500; margin: 0 0 8px; color: #111827; }
+.site-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.site-table th { text-align: left; background: #F2F4F5; border-bottom: 1px solid #C3CBD4; padding: 5px 8px; font-weight: 600;
+  white-space: nowrap; }
+.site-table td { border-bottom: 1px solid #E1E6EB; padding: 4px 8px; vertical-align: top; word-break: break-word; }
+.site-table tr:nth-child(even) td { background-color: #F7F8FA; }
+.site-pager { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; }
+.site-pager a { text-decoration: none; padding: 1px 6px; border-radius: 3px; }
+.site-pager a.active { background: #1D4ED8; color: #FFFFFF; }
+.site-pager a.disabled { color: #9CA3AF; pointer-events: none; }
+.site-count { color: #6B7280; margin-left: 8px; }
+.site-empty { color: #6B7280; font-style: italic; }
+.site-single { text-align: center; }
+.site-single-value { font-size: 40px; font-weight: 300; padding: 14px 0; border-radius: 3px; }
+#input_champ { margin: 0 0 8px; }
+.site-md-link { font-size: 12px; margin-left: 6px; }
+.site-md-link:empty { display: none; }
+#site-status.codex-error { color: #B91C1C; font-weight: 600; }
+.btn { border: 1px solid #C3CBD4; background: #F2F4F5; border-radius: 3px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.btn-primary { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+table.table { border-collapse: collapse; width: 100%; }
+table.table th, table.table td { border-bottom: 1px solid #E1E6EB; padding: 4px 8px; text-align: left; }
+table.table th { background: #F2F4F5; }
+/* Fonctions propres à l'app Splunk, absentes du site : exports serveur, testeur de log, données observées. */
+#codex-export-docx, #codex-export-html, #mt-docx, #mt-html,
+.codex-tab[data-tab="test"], #st-pane-test, .codex-tab[data-tab="observed"], #mt-pane-observed,
+label.st-lbl:has(#st-native) { display: none !important; }
+
+/* Thème sombre du site (choix du menu latéral ou thème du système, html.codex-dark). */
+html.codex-dark, html.codex-dark body { background: #0F1419; color: #D1D5DB; }
+html.codex-dark a { color: #93C5FD; }
+html.codex-dark .dashboard-header h2, html.codex-dark .site-panel-title { color: #F3F4F6; }
+html.codex-dark .dashboard-header .description, html.codex-dark .site-count, html.codex-dark .site-empty,
+html.codex-dark .site-input label { color: #9CA3AF; }
+html.codex-dark .site-panel { background: #171D21; border-color: #2B3036; }
+html.codex-dark .site-input input, html.codex-dark .site-input select, html.codex-dark select, html.codex-dark input[type="search"],
+html.codex-dark input[type="text"] { background: #0F172A; color: #E5E7EB; border-color: #3C444D; }
+html.codex-dark .site-table th, html.codex-dark table.table th { background: #1F262C; border-color: #3C444D; color: #E5E7EB; }
+html.codex-dark .site-table td, html.codex-dark table.table td { border-color: #2B3036; }
+html.codex-dark .site-table tr:nth-child(even) td, html.codex-dark table.table-striped tr:nth-child(even) td { background-color: #1A2026; }
+html.codex-dark .btn { background: #1F262C; border-color: #3C444D; color: #E5E7EB; }
+html.codex-dark .btn-primary { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
